@@ -3,6 +3,7 @@ name: Build & Package
 on:
   push:
     branches: [main]
+    tags: ['v*']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -100,3 +101,25 @@ jobs:
         with:
           name: flux_uninstall-macos-universal
           path: dist/flux_uninstall-macos-universal.zip
+
+  release:
+    name: Publish Release
+    needs: [windows, linux, macos]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+      - name: Create Release with installers
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-assets/flux_uninstall-windows-x86_64/flux_uninstall-windows-x86_64.zip
+            release-assets/flux_uninstall-linux-x86_64/flux_uninstall-linux-x86_64.tar.gz
+            release-assets/flux_uninstall-macos-universal/flux_uninstall-macos-universal.zip
