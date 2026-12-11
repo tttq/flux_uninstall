@@ -1,0 +1,6 @@
+[toolchain]
+# `stable` is 1.100.1 on this machine. It is required (rather than 1.99.1)
+# because `gpui-pre-macros` uses `str::trim_prefix`, which is still unstable
+# before 1.100.
+channel = "stable"
+components = ["rustfmt", "clippy"]

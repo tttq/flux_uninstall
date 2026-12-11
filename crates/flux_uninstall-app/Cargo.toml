@@ -1,0 +1,21 @@
+[package]
+name = "flux_uninstall-app"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Flux Uninstall — GPUI application"
+
+[dependencies]
+flux_uninstall-core.workspace = true
+flux_uninstall-platform.workspace = true
+gpui-kit = "0.13.0"
+serde.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+chrono.workspace = true
+walkdir.workspace = true
+dirs.workspace = true

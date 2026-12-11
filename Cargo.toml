@@ -1,0 +1,36 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/flux_uninstall-core",
+    "crates/flux_uninstall-platform",
+    "crates/flux_uninstall-app",
+]
+
+[workspace.package]
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/example/flux_uninstall"
+authors = ["geek-rs contributors"]
+
+[workspace.dependencies]
+flux_uninstall-core = { path = "crates/flux_uninstall-core", version = "1.0.0" }
+flux_uninstall-platform = { path = "crates/flux_uninstall-platform", version = "1.0.0" }
+
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+quick-xml = "0.37"
+dirs = "5"
+walkdir = "2"
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+panic = "abort"

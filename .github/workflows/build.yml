@@ -1,0 +1,102 @@
+name: Build & Package
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  windows:
+    name: Windows (x86_64)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --release -p flux_uninstall-app --target x86_64-pc-windows-msvc
+      - name: Package
+        shell: pwsh
+        run: |
+          $src = "target/x86_64-pc-windows-msvc/release/flux_uninstall-app.exe"
+          $out = "dist/windows"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          Copy-Item $src "$out/flux_uninstall.exe"
+          Compress-Archive -Path "$out/flux_uninstall.exe" -DestinationPath "dist/flux_uninstall-windows-x86_64.zip" -Force
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flux_uninstall-windows-x86_64
+          path: dist/flux_uninstall-windows-x86_64.zip
+
+  linux:
+    name: Linux (x86_64)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-unknown-linux-gnu
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libxkbcommon-dev libwayland-dev libfontconfig1-dev libssl-dev \
+            libx11-dev libxcb1-dev libxrandr-dev libxi-dev libgl1-mesa-dev pkg-config
+      - uses: Swatinem/rust-cache@v2
+      - name: Build
+        run: cargo build --release -p flux_uninstall-app --target x86_64-unknown-linux-gnu
+      - name: Package
+        run: |
+          mkdir -p dist/linux
+          cp target/x86_64-unknown-linux-gnu/release/flux_uninstall-app dist/linux/flux_uninstall
+          chmod +x dist/linux/flux_uninstall
+          tar -czf dist/flux_uninstall-linux-x86_64.tar.gz -C dist/linux flux_uninstall
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flux_uninstall-linux-x86_64
+          path: dist/flux_uninstall-linux-x86_64.tar.gz
+
+  macos:
+    name: macOS (universal)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+      - uses: Swatinem/rust-cache@v2
+      - name: Build (aarch64)
+        run: cargo build --release -p flux_uninstall-app --target aarch64-apple-darwin
+      - name: Build (x86_64)
+        run: cargo build --release -p flux_uninstall-app --target x86_64-apple-darwin
+      - name: Package universal binary + app bundle
+        run: |
+          mkdir -p dist/macos/flux_uninstall.app/Contents/MacOS
+          lipo -create \
+            target/aarch64-apple-darwin/release/flux_uninstall-app \
+            target/x86_64-apple-darwin/release/flux_uninstall-app \
+            -output dist/macos/flux_uninstall.app/Contents/MacOS/flux_uninstall
+          chmod +x dist/macos/flux_uninstall.app/Contents/MacOS/flux_uninstall
+          cat > dist/macos/flux_uninstall.app/Contents/Info.plist <<'EOF'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <plist version="1.0">
+          <dict>
+            <key>CFBundleName</key><string>Flux Uninstall</string>
+            <key>CFBundleIdentifier</key><string>dev.fluxuninstall.app</string>
+            <key>CFBundleExecutable</key><string>flux_uninstall</string>
+            <key>CFBundleVersion</key><string>1.0.0</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+          </dict>
+          </plist>
+          EOF
+          ditto -c -k --sequesterRsrc --keepParent dist/macos/flux_uninstall.app dist/flux_uninstall-macos-universal.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: flux_uninstall-macos-universal
+          path: dist/flux_uninstall-macos-universal.zip

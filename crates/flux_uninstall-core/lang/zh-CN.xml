@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LanguageStrings>
+    <LanguageInfo>
+        <locale>zh-CN</locale>
+        <displayName>简体中文</displayName>
+    </LanguageInfo>
+
+    <MainMenu>
+        <mnuFile>文件(&amp;F)</mnuFile>
+        <mnuFileExport>导出为 HTML(&amp;E)...</mnuFileExport>
+        <mnuFileExit>退出(&amp;X)</mnuFileExit>
+        <mnuAction>操作(&amp;A)</mnuAction>
+        <mnuActionUninstall>卸载(&amp;U)...</mnuActionUninstall>
+        <mnuActionModify>修改(&amp;M)...</mnuActionModify>
+        <mnuActionDelete>强制删除</mnuActionDelete>
+        <mnuActionDeleteBatch>批量强制删除</mnuActionDeleteBatch>
+        <mnuActionRemoveEntry>删除条目(&amp;E)</mnuActionRemoveEntry>
+        <mnuActionRemoveEntryBatch>批量删除条目(&amp;E)</mnuActionRemoveEntryBatch>
+        <mnuActionJumpToRegistry>注册表项(&amp;R)</mnuActionJumpToRegistry>
+        <mnuActionJumpToProgramFolder>安装目录(&amp;I)</mnuActionJumpToProgramFolder>
+        <mnuActionJumpToWebSite>程序网站(&amp;P)</mnuActionJumpToWebSite>
+        <mnuActionOpenWindowsStore>在 Microsoft Store 中打开</mnuActionOpenWindowsStore>
+        <mnuActionBrowseLocation>浏览位置...</mnuActionBrowseLocation>
+        <mnuActionBrowseSource>浏览来源...</mnuActionBrowseSource>
+        <mnuActionGoogleFor>Google 搜索</mnuActionGoogleFor>
+        <mnuView>视图(&amp;V)</mnuView>
+        <mnuViewDesktopApps>桌面程序</mnuViewDesktopApps>
+        <mnuViewWinStoreApps>Microsoft Store 应用</mnuViewWinStoreApps>
+        <mnuViewRefresh>刷新(&amp;R)</mnuViewRefresh>
+        <mnuViewListColumnsReset>重置列</mnuViewListColumnsReset>
+        <mnuViewColorScheme>配色方案</mnuViewColorScheme>
+        <mnuViewColorSchemeAuto>跟随 Windows 浅色/深色模式</mnuViewColorSchemeAuto>
+        <mnuViewColorSchemeLight>浅色模式(默认)</mnuViewColorSchemeLight>
+        <mnuViewColorSchemeDark>深色模式</mnuViewColorSchemeDark>
+        <mnuViewLanguage>界面语言</mnuViewLanguage>
+        <mnuHelp>帮助(&amp;H)</mnuHelp>
+        <mnuHelpAbout>关于(&amp;A)...</mnuHelpAbout>
+        <mnuHelpHomePage>主页(&amp;H)</mnuHelpHomePage>
+    </MainMenu>
+
+    <ListCtrl>
+        <columnProgramName>程序名称</columnProgramName>
+        <columnSize>大小</columnSize>
+        <columnInstallationDate>安装日期</columnInstallationDate>
+        <staticLoading>正在载入,请稍候...</staticLoading>
+        <staticNoItemsMatchingFilterTip>没有匹配的项目,按 ESC 重置</staticNoItemsMatchingFilterTip>
+        <staticNoProgramsInCategory>似乎没有安装 Microsoft Store 应用</staticNoProgramsInCategory>
+        <mark32bitItem>(32 位)</mark32bitItem>
+    </ListCtrl>
+
+    <ExplorerBar>
+        <itemShortSearchTip>输入以查找程序</itemShortSearchTip>
+    </ExplorerBar>
+
+    <SecondaryToolbar>
+        <btnApps>桌面程序</btnApps>
+        <btnStoreApps>商店应用</btnStoreApps>
+        <btnSystem>系统</btnSystem>
+        <btnHidden>全部</btnHidden>
+        <btnMonitor>安装监视器</btnMonitor>
+        <btnSortByName>按名称排序</btnSortByName>
+        <btnSortBySize>按大小排序</btnSortBySize>
+        <btnSortByDate>按日期排序</btnSortByDate>
+        <btnSelectAll>全选</btnSelectAll>
+        <menuLanguage>语言</menuLanguage>
+    </SecondaryToolbar>
+
+    <UninstallWizard>
+        <statusScanning>正在扫描残留文件、文件夹和注册表项...</statusScanning>
+        <statusLeftOverTracesFound>发现一些残留痕迹!</statusLeftOverTracesFound>
+        <staticScanStatusGeneratingTracesList>正在生成痕迹列表...</staticScanStatusGeneratingTracesList>
+        <statusNothingFound>未发现残留痕迹。</statusNothingFound>
+        <statusAllTracesRemoved>所有痕迹已删除</statusAllTracesRemoved>
+        <statusDeletingProgramTraces>正在删除程序痕迹...</statusDeletingProgramTraces>
+        <statusStoppingRemoval>正在停止删除...</statusStoppingRemoval>
+        <treeItemFileSystem>文件系统(%d 项)</treeItemFileSystem>
+        <treeItemRegistry>注册表(%d 项)</treeItemRegistry>
+        <treeItemPopopMenuBrowse>浏览...</treeItemPopopMenuBrowse>
+        <btnFinish>完成</btnFinish>
+        <btnCancel>取消</btnCancel>
+        <btnClose>关闭</btnClose>
+    </UninstallWizard>
+
+    <DlgAbout>
+        <DlgAboutCaption>关于 Flux Uninstall</DlgAboutCaption>
+    </DlgAbout>
+
+    <Messages>
+        <msgUninstallFailed>卸载过程失败。\n是否要从注册表中清除此程序条目并清理其文件?</msgUninstallFailed>
+        <msgForceRemovalQuestion>确定要强制删除此程序吗?</msgForceRemovalQuestion>
+        <msgRemoveEntryQuestion>确定要删除此条目吗?</msgRemoveEntryQuestion>
+        <msgCancelWizard>已找到的残留不会被删除。关闭向导吗?</msgCancelWizard>
+        <msgRemoveEntryFailed>删除此项目的注册表项失败。\n可能是没有足够的访问权限。</msgRemoveEntryFailed>
+        <msgNewVersionAvailable>发现新版本 %s</msgNewVersionAvailable>
+        <msgNewVersionAvailable2>Flux Uninstall 有新版本!点击确定访问网站下载最新版本。</msgNewVersionAvailable2>
+    </Messages>
+
+    <HTMLReport>
+        <htmlFiles>HTML 文件</htmlFiles>
+        <allFiles>所有文件</allFiles>
+        <generatedByOn>由 %s 于 %s 生成</generatedByOn>
+        <installedPrograms>已安装程序(%s)</installedPrograms>
+    </HTMLReport>
+
+    <Misc>
+        <btnOK>确定</btnOK>
+        <btnCancel>取消</btnCancel>
+        <btnHelp>帮助</btnHelp>
+        <btnYes>是</btnYes>
+        <btnNo>否</btnNo>
+        <btnClose>关闭</btnClose>
+        <statusTotalInfo>共 %d 个程序,合计 %s</statusTotalInfo>
+        <statusUnknown>未知</statusUnknown>
+        <WindowsUpdatesText>Windows 更新</WindowsUpdatesText>
+    </Misc>
+
+</LanguageStrings>

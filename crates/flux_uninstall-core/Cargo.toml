@@ -1,0 +1,18 @@
+[package]
+name = "flux_uninstall-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Platform-agnostic core for the Flux Uninstall rewrite"
+
+[dependencies]
+serde.workspace = true
+thiserror.workspace = true
+quick-xml.workspace = true
+chrono.workspace = true
+dirs.workspace = true
+
+[dev-dependencies]

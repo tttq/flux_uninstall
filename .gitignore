@@ -1,0 +1,12 @@
+# Rust build artifacts
+/target/
+**/target/
+
+# Cargo / editor noise
+*.rs.bk
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local runtime config
+*.log
